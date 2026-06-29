@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="2" r="0.7" fill="#0a0a0a" opacity="0.16"/>
+      <circle cx="6" cy="5" r="0.5" fill="#0a0a0a" opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f0eee8"/>
+  <rect width="1200" height="630" fill="url(#grain)"/>
+  <rect x="54" y="50" width="1092" height="530" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+  <rect x="74" y="70" width="1052" height="32" fill="#0a0a0a"/>
+  <text x="90" y="92" font-family="Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="4" fill="#f0eee8">INDEPENDENT CAMPUS MAGAZINE / ISSUE 001</text>
+  <text x="77" y="300" font-family="Arial, sans-serif" font-size="136" font-weight="900" letter-spacing="-8" fill="#0a0a0a">GOLD IN SH*T</text>
+  <rect x="80" y="340" width="380" height="76" fill="#c6a04a" transform="rotate(-1 80 340)"/>
+  <text x="105" y="394" font-family="Arial, PingFang SC, sans-serif" font-size="43" font-weight="900" fill="#0a0a0a">屎里淘金</text>
+  <text x="82" y="485" font-family="Arial, PingFang SC, sans-serif" font-size="25" font-weight="700" fill="#0a0a0a">从校园烂事、冷门信息、失败经验和真实生活里淘金。</text>
+  <text x="82" y="540" font-family="Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="3" fill="#0a0a0a">CAMPUS TRASH / REAL VALUE / UNDERGROUND NOTES</text>
+  <g transform="translate(935 355) rotate(5)">
+    <rect width="155" height="155" fill="#0a0a0a"/>
+    <text x="77" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="56" font-weight="900" fill="#c6a04a">G/</text>
+  </g>
+</svg>

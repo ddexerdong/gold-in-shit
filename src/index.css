@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #0a0a0a;
+  background: #f0eee8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  color: #0a0a0a;
+  background: #c6a04a;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  .kicker {
+    @apply text-[11px] font-black uppercase tracking-[0.18em] sm:text-xs;
+  }
+
+  .section-title {
+    @apply text-5xl font-black leading-[0.92] tracking-[-0.06em] sm:text-7xl lg:text-8xl;
+  }
+
+  .hero-title {
+    @apply text-[19vw] font-black leading-[0.72] tracking-[-0.085em] sm:text-[17vw] lg:text-[11.2rem];
+  }
+
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 3px #0a0a0a;
+    text-stroke: 3px #0a0a0a;
+  }
+
+  .nav-link {
+    @apply relative text-[11px] font-black tracking-[0.16em] after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-gold after:transition-all hover:after:w-full;
+  }
+
+  .button-small {
+    @apply inline-flex min-h-11 items-center border-2 border-ink bg-ink px-4 py-2 text-[11px] font-black uppercase tracking-[0.14em] text-paper transition hover:bg-gold hover:text-ink;
+  }
+
+  .button-primary,
+  .button-secondary {
+    @apply flex min-h-12 items-center justify-between gap-5 border-2 border-ink px-5 py-3 text-xs font-black uppercase tracking-[0.12em] transition-all;
+  }
+
+  .button-primary {
+    @apply bg-ink text-paper hover:-translate-y-1 hover:bg-gold hover:text-ink hover:shadow-brutal;
+  }
+
+  .button-secondary {
+    @apply bg-paper text-ink hover:-translate-y-1 hover:border-gold hover:shadow-brutal-gold;
+  }
+
+  .column-cutout {
+    @apply relative min-h-72 border-2 border-ink p-6 shadow-brutal transition-all duration-300 hover:z-10 hover:-translate-y-2 hover:shadow-brutal-gold sm:p-7;
+    clip-path: polygon(0 0.8rem, 12% 0.2rem, 28% 0.8rem, 48% 0, 72% 0.6rem, 100% 0.15rem, 100% 100%, 0 100%);
+  }
+
+  .paper-tape {
+    @apply absolute -top-2 h-6 w-20 bg-[#aaa69d]/80;
+  }
+
+  .stamp-mark {
+    @apply -rotate-6 border-2 px-3 py-2 text-[11px] font-black uppercase tracking-[0.12em] opacity-80;
+    border-radius: 50% 42% 48% 44%;
+  }
+
+  .quote-row {
+    @apply grid grid-cols-1 items-center gap-4 border-b border-ink py-7 transition-colors hover:bg-gold/10 sm:grid-cols-[9rem_1fr_auto] sm:gap-6;
+  }
+
+  .article-copy {
+    @apply text-base font-medium leading-8 text-ink/85 sm:text-lg sm:leading-9;
+  }
+
+  .drop-box {
+    @apply relative border-2 border-ink bg-ink p-6 shadow-brutal sm:p-7;
+  }
+
+  .drop-slot {
+    @apply flex items-center justify-between border-2 border-paper/70 bg-black px-5 py-4 text-xs font-black uppercase tracking-[0.14em] text-paper;
+    box-shadow: inset 0 5px 0 rgba(0, 0, 0, 0.85);
+  }
+
+  .confidential-stamp {
+    @apply rotate-[-8deg] border-2 border-gold/70 px-2 py-2 text-[11px] font-black tracking-[0.08em] text-gold/80;
+  }
+
+  .submission-paper {
+    @apply relative border-2 border-ink bg-paper p-6 shadow-brutal sm:p-9 lg:-rotate-1;
+    clip-path: polygon(0 0, 97% 0, 100% 3%, 100% 100%, 4% 100%, 0 96%);
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(10, 10, 10, 0.045) 32px);
+  }
+
+  .archive-label {
+    @apply block text-[11px] font-black uppercase tracking-[0.14em];
+  }
+
+  .archive-field {
+    @apply mt-2 w-full rounded-none border-0 border-b-2 border-ink bg-paper/80 px-1 py-3 text-sm font-bold normal-case tracking-normal text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-gold focus:ring-0;
+  }
+
+  .archive-submit {
+    @apply flex min-h-12 shrink-0 items-center justify-between gap-6 border-2 border-ink bg-ink px-5 py-3 text-sm font-black tracking-[0.08em] text-paper transition hover:-translate-y-1 hover:bg-paper hover:text-ink hover:shadow-brutal;
+  }
+
+  .archive-issue-row {
+    @apply grid gap-5 px-2 py-7 transition-colors sm:grid-cols-[7rem_1fr_auto] sm:items-center sm:px-4;
+  }
+}
+
+/* 纯 CSS 纸张纹理，避免依赖外部图片。 */
+.newsprint {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(10, 10, 10, 0.09) 0 0.6px, transparent 0.8px),
+    radial-gradient(circle at 80% 62%, rgba(10, 10, 10, 0.07) 0 0.7px, transparent 0.9px),
+    linear-gradient(100deg, transparent 49.5%, rgba(10, 10, 10, 0.03) 50%, transparent 50.5%);
+  background-size: 5px 5px, 7px 7px, 31px 31px;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (max-width: 640px) {
+  .text-stroke {
+    -webkit-text-stroke-width: 2px;
+    text-stroke-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
