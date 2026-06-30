@@ -2,6 +2,8 @@
 
 一本给普通大学生看的非官方校园生存手册，从校园烂事、冷门信息、失败经验和真实生活里淘金。
 
+线上地址：[https://gold-in-shit.vercel.app/](https://gold-in-shit.vercel.app/)
+
 项目当前是纯前端发布验证版：包含 Issue 001、五篇文章详情、固定栏目、编辑部说明、期刊预告和匿名投稿入口。内容与配置均保存在本地文件中，不依赖后端服务。
 
 ## 技术栈
@@ -80,7 +82,7 @@ npx vercel
 - 分享卡片：`public/og-card.svg`，同时提供转换后的 `public/og-card.png`
 - Favicon：`public/favicon.svg`
 
-正式域名确定后，建议把 `index.html` 中 `og:image` 和 `twitter:image` 的相对路径改为完整 HTTPS URL，以兼容对相对地址支持较弱的分享平台。
+`index.html` 中的 canonical、`og:url`、`og:image` 和 `twitter:image` 已指向正式 Vercel 域名。
 
 ## 数据与隐私
 
