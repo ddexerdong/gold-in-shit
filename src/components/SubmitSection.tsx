@@ -58,10 +58,10 @@ export function SubmitSection() {
           </div>
 
           <ul className="mt-8 grid gap-3 text-sm font-bold leading-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-            <li className="border-l-2 border-ink pl-3">不要求真实姓名</li>
-            <li className="border-l-2 border-ink pl-3">联系方式不会公开</li>
-            <li className="border-l-2 border-ink pl-3">拒绝未经核实的挂人</li>
-            <li className="border-l-2 border-ink pl-3">保留原话，也保护当事人</li>
+            <li className="border-l-2 border-ink pl-3">默认匿名处理</li>
+            <li className="border-l-2 border-ink pl-3">未经允许不公开联系方式</li>
+            <li className="border-l-2 border-ink pl-3">可以只投稿一句话</li>
+            <li className="border-l-2 border-ink pl-3">不用正确，不用完整，不用体面，真实就行</li>
           </ul>
         </div>
 
@@ -83,31 +83,31 @@ export function SubmitSection() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="archive-label">
-                <span>01 / 署名或代号</span>
-                <input className="archive-field" name="nickname" placeholder="可以写：不愿透露" required />
+                <span>01 / 署名或代号（可留空）</span>
+                <input className="archive-field" name="nickname" placeholder="默认按匿名处理" />
               </label>
               <label className="archive-label">
-                <span>02 / 档案分类</span>
-                <select className="archive-field" name="type" defaultValue="" required>
-                  <option value="" disabled>选择投递内容</option>
+                <span>02 / 档案分类（可留空）</span>
+                <select className="archive-field" name="type" defaultValue="">
+                  <option value="">暂不分类</option>
                   {submissionTypes.map((type) => <option key={type}>{type}</option>)}
                 </select>
               </label>
             </div>
 
             <label className="archive-label mt-7">
-              <span>03 / 档案标题</span>
-              <input className="archive-field" name="title" placeholder="一句话说清发生了什么" required />
+              <span>03 / 档案标题（可留空）</span>
+              <input className="archive-field" name="title" placeholder="不知道怎么起就空着" />
             </label>
 
             <label className="archive-label mt-7">
               <span>04 / 口述记录</span>
-              <textarea className="archive-field min-h-40 resize-y leading-7" name="content" placeholder="人物可以匿名，细节请尽量真实。" required />
+              <textarea className="archive-field min-h-40 resize-y leading-7" name="content" placeholder="一句话也可以。不用正确，不用完整，真实就行。" required />
             </label>
 
             <label className="archive-label mt-7">
-              <span>05 / 回访暗号</span>
-              <input className="archive-field" name="contact" placeholder="微信 / 邮箱，仅编辑部联系使用" required />
+              <span>05 / 回访暗号（可留空）</span>
+              <input className="archive-field" name="contact" placeholder="未经允许不会公开" />
             </label>
 
             <div className="mt-8 flex flex-col gap-4 border-t border-dashed border-ink pt-6 sm:flex-row sm:items-end sm:justify-between">

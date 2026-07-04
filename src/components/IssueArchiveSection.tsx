@@ -9,8 +9,15 @@ const issues = [
   {
     number: '002',
     title: '校园信息差地图',
-    description: '奖学金、竞赛、资源、选课与那些总是晚一步才知道的入口。',
+    description: '那些藏在群聊、通知、官网角落和学长嘴里的机会。',
     status: 'COMING SOON',
+    previewArticles: [
+      '学校里哪些资源被大多数人浪费了',
+      '大学生找兼职为什么容易被割',
+      '选修课、竞赛、实习信息到底藏在哪里',
+      '二手群、跑腿群、资料群的真实价值',
+      '本期失败样本：一个只会问“有没有资源”的人',
+    ],
   },
   {
     number: '003',
@@ -32,9 +39,9 @@ export function IssueArchiveSection() {
           <p className="max-w-sm text-sm font-bold leading-7">每期只处理一个值得普通学生认真讨论的问题。</p>
         </div>
 
-        <div className="mt-8 divide-y-2 divide-ink border-y-2 border-ink">
+        <div className="mt-8 border-y-2 border-ink">
           {issues.map((issue, index) => {
-            const content = (
+            const issueSummary = (
               <>
                 <span className={`text-5xl font-black sm:text-6xl ${index === 0 ? 'text-ink' : 'text-ink/20'}`}>{issue.number}</span>
                 <div>
@@ -47,10 +54,30 @@ export function IssueArchiveSection() {
               </>
             )
 
-            return issue.href ? (
-              <a key={issue.number} href={issue.href} className="archive-issue-row group hover:bg-paper/70">{content}</a>
-            ) : (
-              <article key={issue.number} className="archive-issue-row">{content}</article>
+            return (
+              <article key={issue.number} className="border-b-2 border-ink last:border-b-0">
+                {issue.href ? (
+                  <a href={issue.href} className="archive-issue-row group hover:bg-paper/70">{issueSummary}</a>
+                ) : (
+                  <div className="archive-issue-row">{issueSummary}</div>
+                )}
+
+                {issue.previewArticles && (
+                  <div className="border-t border-dashed border-ink bg-paper/45 px-5 py-7 sm:px-8 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-8">
+                    <p className="mb-5 text-[11px] font-black uppercase tracking-[0.15em] text-ink/50 lg:mb-0">
+                      Preview Files / 05
+                    </p>
+                    <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                      {issue.previewArticles.map((title, articleIndex) => (
+                        <li key={title} className="grid grid-cols-[2rem_1fr] gap-2 border-b border-ink/25 pb-3 text-sm font-bold leading-6">
+                          <span className="text-ink/35">0{articleIndex + 1}</span>
+                          <span>{title}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </article>
             )
           })}
         </div>

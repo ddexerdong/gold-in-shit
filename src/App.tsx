@@ -8,6 +8,7 @@ import { Hero } from './components/Hero'
 import { IssueSection } from './components/IssueSection'
 import { IssueArchiveSection } from './components/IssueArchiveSection'
 import { QuotesSection } from './components/QuotesSection'
+import { ReaderTestNote } from './components/ReaderTestNote'
 import { SubmitSection } from './components/SubmitSection'
 import { ArticlePage } from './pages/ArticlePage'
 
@@ -34,6 +35,7 @@ function HomePage() {
       <main>
         <Hero />
         <AboutSection />
+        <ReaderTestNote />
         <IssueSection />
         <IssueArchiveSection />
         <ColumnsSection />
