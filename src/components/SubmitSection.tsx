@@ -3,13 +3,13 @@ import { submitFormUrl } from '../data/config'
 
 const submissionTypes = [
   '校园离谱经历',
-  '搞钱经验',
+  '搞钱 / 兼职经验',
   '避坑经验',
   '冷门资源',
   '失败复盘',
-  '校园观察',
   '二手交易故事',
-  '信息差线索',
+  '实习 / 考证 / 竞赛信息差',
+  '一句垃圾桶金句',
 ]
 
 export function SubmitSection() {
@@ -43,7 +43,18 @@ export function SubmitSection() {
             校园离谱经历、搞钱经验、避坑记录、冷门资源、失败复盘、二手交易故事，以及那些不方便实名说出口的信息差。
           </p>
 
-          <div className="drop-box mt-10">
+          <div className="mt-6 border-y border-ink/40 py-4">
+            <p className="text-[11px] font-black uppercase tracking-[0.15em] text-ink/50">You can drop / 可以投这些</p>
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="投稿类型提示">
+              {submissionTypes.map((type) => (
+                <li key={type} className="border border-ink/45 bg-paper/35 px-2 py-1 text-xs font-bold leading-5">
+                  {type}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="drop-box mt-8">
             <div className="drop-slot">
               <span>把真话塞进来</span>
               <span aria-hidden="true">↓</span>
